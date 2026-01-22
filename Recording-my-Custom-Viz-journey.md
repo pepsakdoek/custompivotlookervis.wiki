@@ -36,3 +36,34 @@ After many hours I got a manifest to read, and successfully load 'something' int
      type dscc.min.js >> viz-codelab.js
      echo.>> viz-codelab.js
      type viz-codelab-src.js >> viz-codelab.js
+
+
+## Further in the codelab
+
+This is the example manifest they give in the codelab. They use gs:// links, and I found that using the https:// links that the bucket gives when you click on the file worked better / more reliable. I'll update this if I get the whole thing to work. I wish I knew which of these fields have to have *Valid* entries in it, or if its just a string. But I'm not going to go on testing it.
+
+    {
+        "name": "Community Visualization",
+        "logoUrl": "https://raw.githubusercontent.com/googledatastudio/community-visualizations/master/docs/codelab/img/table-chart.png",
+        "organization": "Looker Studio Codelab",
+        "organizationUrl": "https://url",
+        "termsOfServiceUrl": "https://url",
+        "supportUrl": "https://url",
+        "packageUrl": "https://url",
+        "privacyPolicyUrl": "https://url",
+        "description": "Community Visualization Codelab",
+        "devMode": true,
+        "components": [
+            {
+                "id": "tableChart",
+                "name": "Table",
+                "iconUrl": "https://raw.githubusercontent.com/googledatastudio/community-visualizations/master/docs/codelab/img/table-chart.png",
+                "description": "A simple table chart.",
+                "resource": {
+                    "js": "gs://MY_GOOGLE_CLOUD_STORAGE_BUCKET/viz-codelab.js",
+                    "config": "gs://MY_GOOGLE_CLOUD_STORAGE_BUCKET/viz-codelab.json",
+                    "css": "gs://MY_GOOGLE_CLOUD_STORAGE_BUCKET/viz-codelab.css"
+                }
+            }
+        ]
+    }
