@@ -21,7 +21,7 @@ I called mine viz.json (config file - sort of the UI layout)
 and then viz.js (the script file)
 and you can have a .css file too.
 
-After many hours I got a manifest to read, and successfully load 'something' into a dashboard. But it failed to actually show things, and I believe it's because dscc javascript library used to be allowed to just be imported, and now it seems you have to 'provide it yourself' (download it) and the codelab recommend you run a bash script. (???!!)
+After many hours I got a manifest to read, and successfully load 'something' into a dashboard. But it failed to actually show things, and I believe it's because dscc javascript library used to be allowed to just be imported, and now it seems you have to 'provide it yourself' (download it) and the codelab recommend you run a bash script to essentially insert the code into. (???!!)  I would probably recommend if you have decent file editor to just insert the library, and then just codefold it. 
 
 ### Linux/Mac OS concatenation script
 
