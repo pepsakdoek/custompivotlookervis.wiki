@@ -25,14 +25,14 @@ After many hours I got a manifest to read, and successfully load 'something' int
 
 ### Linux/Mac OS concatenation script
 
-`cat dscc.min.js > viz-codelab.js`
-`echo >> viz-codelab.js`
-`cat viz-codelab-src.js >> viz-codelab.js`
+     cat dscc.min.js > viz-codelab.js`
+     echo >> viz-codelab.js`
+     cat viz-codelab-src.js >> viz-codelab.js`
 
 ### Windows concatenation script
 
-`del viz-codelab.js
-type nul > viz-codelab.js
-type dscc.min.js >> viz-codelab.js
-echo.>> viz-codelab.js
-type viz-codelab-src.js >> viz-codelab.js`
+     del viz-codelab.js
+     type nul > viz-codelab.js
+     type dscc.min.js >> viz-codelab.js
+     echo.>> viz-codelab.js
+     type viz-codelab-src.js >> viz-codelab.js
