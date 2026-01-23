@@ -67,3 +67,7 @@ This is the example manifest they give in the codelab. They use gs:// links, and
             }
         ]
     }
+
+## Step 2
+
+I highly recommend getting something VERY basical running first. A table etc. (5c686c1a13527cb7c2f1eec88f232023781021df code branch in this repo).
