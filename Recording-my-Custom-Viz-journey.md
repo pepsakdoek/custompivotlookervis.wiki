@@ -23,6 +23,8 @@ and you can have a .css file too.
 
 After many hours I got a manifest to read, and successfully load 'something' into a dashboard. But it failed to actually show things, and I believe it's because dscc javascript library used to be allowed to just be imported, and now it seems you have to 'provide it yourself' (download it) and the codelab recommend you run a bash script to essentially insert the code into. (???!!)  I would probably recommend if you have decent file editor to just insert the library, and then just codefold it. 
 
+EDIT: Some time later, when I was into the 4 different layouts of pivoting where it was difficult for the AI's to work with, I split it into separate files. I still think it's bad, and looker should just allow importing multiple files in your manifest. Anyway, I am a bit frustrated with choices Google / looker studio has made.
+
 ### Linux/Mac OS concatenation script
 
      cat dscc.min.js > viz-codelab.js
