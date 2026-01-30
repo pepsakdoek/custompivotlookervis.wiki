@@ -7,6 +7,7 @@ At the moment only these are supported:
 * MAX
 * COUNT (but generally don't use it because it counts the 'entries' and not the raw data)
 * NONE (returns '')
+* *custom* see below
 
 I've added "Metrics for custom aggregation calculations" (metricsForCalcs system variable name).
 
