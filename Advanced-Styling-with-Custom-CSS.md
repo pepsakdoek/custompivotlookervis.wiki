@@ -1,4 +1,4 @@
-This document explains how to use the "Advanced CSS" feature to apply your own custom styles to the pivot table visualization.
+This document explains how to use the "Advanced CSS" feature to apply your own custom styles to the pivot table visualization. Note that this is AI generated, and I haven't tested it even close to fully.
 
 ## How to Use
 
