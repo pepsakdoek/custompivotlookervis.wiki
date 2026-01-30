@@ -80,3 +80,11 @@ Here is a simple example of how you could use these classes to change the stylin
   background-color: #f0f0f0;
 }
 ```
+
+# CSS Samples for doing specific things #
+
+## Setting the font of the whole table
+```CSS
+.pivot-table { font-family: montserrat }
+```
+
