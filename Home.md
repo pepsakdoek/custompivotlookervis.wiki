@@ -1,6 +1,4 @@
-Welcome to the custompivotlookervis wiki!
-
-This is where I'll document the viz.
+Welcome to the custompivot community visualization for Looker Studio wiki!
 
 Docs so far:
 * [Custom Aggregation](Custom-Aggregation-Docs)
