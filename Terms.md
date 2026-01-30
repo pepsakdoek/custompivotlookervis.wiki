@@ -2,4 +2,6 @@ I'm going to hijack the terms page to link to [Home](home), because I use this s
 
 ##Terms
 
-As is. I provide no guarantees etc.
+This code was created HEAVILY relying on AI (mostly Gemini). It almost certainly has many bugs.
+
+The custom visualization is provided as is. I provide no guarantees etc.
