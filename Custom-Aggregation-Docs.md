@@ -10,7 +10,7 @@ At the moment only these are supported:
 
 I've added "Metrics for custom aggregation calculations" (metricsForCalcs system variable name).
 
-You can now build custom calculations for aggregations to do weighted metrics for example. Use M1-10 and CM1-10 to reference the metrics as they are selected in the PIVOT. *IMPORTANT NOTE The calculation won't update if you move metrics around, you'll have to change the calculation again!*
+You can now build custom calculations for aggregations to do weighted metrics for example. Use M1-10 and CM1-10 to reference the metrics as they are selected in the PIVOT. **IMPORTANT NOTE The calculation won't update if you move metrics around, you'll have to change the calculation again!**
 
 Example: Sum(CM1)/SUM(M1) this will take the total of the calculation metric in the first slot, and divide it by the total of the (normal) metric in the first slot.  My example sum(full price sales qty) / sum(total sales quantity) to give you the full priced sales %.
 
