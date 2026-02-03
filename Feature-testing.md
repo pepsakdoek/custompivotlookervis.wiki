@@ -42,7 +42,7 @@ This matrix tests core features against the four main layout types. "TBD" (To Be
 This section tests how the pivot table handles various numbers of dimensions and metrics. These tests should be run for all layout types.
 
 | Row Dims | Col Dims | Metrics | Expected Behavior |  `layoutMetricFirstRow` | `layoutMetricRow` | `layoutMetricFirstColumn` | `layoutMetricColumn` | 
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| --- | --- | --- | --- | --- | --- | --- | --- | 
 | 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | TBD | TBD | TBD | TBD | 
 | 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | TBD | TBD | TBD | TBD | 
 | 0 | 1 | 1-10 | Renders a table with one level of column headers. | TBD | TBD | TBD | TBD | 
