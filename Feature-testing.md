@@ -16,7 +16,7 @@ This matrix tests core features against the four main layout types. "TBD" (To Be
 | Feature | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **Data Display** | | | | | |
-| Root Values | TBD | TBD | TBD | TBD | Are individual data points rendered correctly? |
+| Root Values | Pass | Pass | Pass | Pass | Are individual data points rendered correctly? |
 | Row Subtotals | TBD | TBD | TBD | TBD | Are subtotals for row dimensions calculated and displayed correctly? |
 | Column Subtotals | TBD | TBD | TBD | TBD | Are subtotals for column dimensions calculated and displayed correctly? |
 | Row Grand Totals | TBD | TBD | TBD | TBD | Is the grand total for rows calculated and displayed correctly? |
@@ -43,17 +43,19 @@ This section tests how the pivot table handles various numbers of dimensions and
 
 | Row Dims | Col Dims | Metrics | Expected Behavior | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | 
-| 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | TBD | TBD | TBD | TBD | 
-| 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | TBD | TBD | TBD | TBD | 
-| 0 | 1 | 1-10 | Renders a table with one level of column headers. | TBD | TBD | TBD | TBD | 
-| 1 | 1 | 1-10 | Renders a standard pivot table with one row and one column dimension. | TBD | TBD | TBD | TBD | 
-| 2-5 | 0 | 1-10 | Renders nested row headers. Check for correct indentation and subtotaling. | TBD | TBD | TBD | TBD | 
-| 0 | 2-5 | 1-10 | Renders nested column headers. Check for correct grouping and subtotaling. | TBD | TBD | TBD | TBD | 
+| 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | Fail | Pass | Fail | Pass* | 
+| 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | Pass | Pass | Pass*| Pass* | 
+| 0 | 1 | 1-10 | Renders a table with one level of column headers. | Fail | Pass | Fail | Pass* | 
+| 1 | 1 | 1-10 | Renders a standard pivot table with one row and one column dimension. | Pass | Pass | Pass* | Pass | 
+| 2-5 | 0 | 1-10 | Renders nested row headers. Check for correct indentation. | Pass | Pass | Pass | Pass* | 
+| 0 | 2-5 | 1-10 | Renders nested column headers. Check for correct grouping. | Fail | Pass | Fail | Pass | 
 | 2-5 | 1 | 1-10 | Renders nested row headers and a single column dimension. | TBD | TBD | TBD | TBD | 
 | 1 | 2-5 | 1-10 | Renders a single row dimension and nested column headers. | TBD | TBD | TBD | TBD | 
 | 2-5 | 2-5 | 1-10 | Renders a complex table with multiple nesting levels on both axes. | TBD | TBD | TBD | TBD | 
 | 5 | 5 | 10 | **Stress Test**: Maximum complexity. Check rendering, performance, and correctness. | TBD | TBD | TBD | TBD | 
 | 0-5 | 0-5 | 0 | Renders only dimension headers with no metric values. Should not error. | TBD | TBD | TBD | TBD | 
+
+Pass\*: Displays it with issues 
 
 ---
 
@@ -61,15 +63,4 @@ This section tests how the pivot table handles various numbers of dimensions and
 
 This section lists the CSS classes available for custom styling. Testers should attempt to apply a custom style to each class to verify it works as expected.
 
-| CSS Class Name | Description | Test Case | Status |
-| --- | --- | --- | --- |
-| `.pivot-table` | The main container for the entire pivot table. | Apply a border to the whole table. | TBD |
-| `.pivot-header` | All header cells (both row and column dimensions). | Change background color and font weight of all headers. | TBD |
-| `.pivot-row-header` | Header cells for row dimensions. | Apply a specific text color to row headers. | TBD |
-| `.pivot-col-header` | Header cells for column dimensions. | Apply a specific background color to column headers. | TBD |
-| `.pivot-metric-header` | Header cells for metric names. | Style metric headers with a different font style. | TBD |
-| `.pivot-cell` | All data cells containing metric values. | Change text alignment and color of data cells. | TBD |
-| `.pivot-subtotal` | All cells, rows, and columns related to subtotals. | Make subtotals bold with a different background color. | TBD |
-| `.pivot-grand-total` | All cells, rows, and columns related to grand totals. | Give grand totals a distinct, prominent style (e.g., top border). | TBD |
-| `.pivot-dim-level-{n}` | Header cells at a specific nesting level (e.g., `.pivot-dim-level-1`). | Indent or style nested dimension headers differently based on level. | TBD |
-| `.pivot-cond-format-{name}` | **Future Feature**: Cells matching a conditional format rule. | Apply a background color to cells matching a defined rule. | TBD |
+TODO: build better test grid
