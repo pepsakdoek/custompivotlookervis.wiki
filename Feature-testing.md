@@ -61,15 +61,15 @@ This section tests how the pivot table handles various numbers of dimensions and
 
 This section lists the CSS classes available for custom styling. Testers should attempt to apply a custom style to each class to verify it works as expected.
 
-| CSS Class Name | Description | Test Case | metric col | metric row | metric 1st col | metric 1st row |
-| --- | --- | --- | --- | --- | --- | --- | --- | 
-| `.pivot-table` | The main container for the entire pivot table. | Apply a border to the whole table. | TBD | TBD | TBD | TBD |
-| `.pivot-header` | All header cells (both row and column dimensions). | Change background color and font weight of all headers. | TBD | TBD | TBD | TBD |
-| `.pivot-row-header` | Header cells for row dimensions. | Apply a specific text color to row headers. | TBD | TBD | TBD | TBD |
-| `.pivot-col-header` | Header cells for column dimensions. | Apply a specific background color to column headers. | TBD | TBD | TBD | TBD |
-| `.pivot-metric-header` | Header cells for metric names. | Style metric headers with a different font style. | TBD | TBD | TBD | TBD |
-| `.pivot-cell` | All data cells containing metric values. | Change text alignment and color of data cells. | TBD | TBD | TBD | TBD |
-| `.pivot-subtotal` | All cells, rows, and columns related to subtotals. | Make subtotals bold with a different background color. | TBD | TBD | TBD | TBD |
-| `.pivot-grand-total` | All cells, rows, and columns related to grand totals. | Give grand totals a distinct, prominent style (e.g., top border). | TBD | TBD | TBD | TBD |
-| `.pivot-dim-level-{n}` | Header cells at a specific nesting level (e.g., `.pivot-dim-level-1`). | Indent or style nested dimension headers differently based on level. | TBD | TBD | TBD | TBD |
-| `.pivot-cond-format-{name}` | **Future Feature**: Cells matching a conditional format rule. | Apply a background color to cells matching a defined rule. | TBD | TBD | TBD | TBD |
+| CSS Class Name | Description | Test Case | Status |
+| --- | --- | --- | --- |
+| `.pivot-table` | The main container for the entire pivot table. | Apply a border to the whole table. | TBD |
+| `.pivot-header` | All header cells (both row and column dimensions). | Change background color and font weight of all headers. | TBD |
+| `.pivot-row-header` | Header cells for row dimensions. | Apply a specific text color to row headers. | TBD |
+| `.pivot-col-header` | Header cells for column dimensions. | Apply a specific background color to column headers. | TBD |
+| `.pivot-metric-header` | Header cells for metric names. | Style metric headers with a different font style. | TBD |
+| `.pivot-cell` | All data cells containing metric values. | Change text alignment and color of data cells. | TBD |
+| `.pivot-subtotal` | All cells, rows, and columns related to subtotals. | Make subtotals bold with a different background color. | TBD |
+| `.pivot-grand-total` | All cells, rows, and columns related to grand totals. | Give grand totals a distinct, prominent style (e.g., top border). | TBD |
+| `.pivot-dim-level-{n}` | Header cells at a specific nesting level (e.g., `.pivot-dim-level-1`). | Indent or style nested dimension headers differently based on level. | TBD |
+| `.pivot-cond-format-{name}` | **Future Feature**: Cells matching a conditional format rule. | Apply a background color to cells matching a defined rule. | TBD |
