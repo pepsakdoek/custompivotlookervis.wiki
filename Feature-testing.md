@@ -13,7 +13,7 @@ This document outlines the test plan for the custom pivot table visualization. T
 
 This matrix tests core features against the four main layout types. "TBD" (To Be Done) should be replaced with "Pass" or "Fail" during testing.
 
-| Feature | `layoutMetricFirstRow` | `layoutMetricRow` | `layoutMetricFirstColumn` | `layoutMetricColumn` | Notes |
+| Feature | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **Data Display** | | | | | |
 | Root Values | TBD | TBD | TBD | TBD | Are individual data points rendered correctly? |
@@ -41,7 +41,7 @@ This matrix tests core features against the four main layout types. "TBD" (To Be
 
 This section tests how the pivot table handles various numbers of dimensions and metrics. These tests should be run for all layout types.
 
-| Row Dims | Col Dims | Metrics | Expected Behavior |  `layoutMetricFirstRow` | `layoutMetricRow` | `layoutMetricFirstColumn` | `layoutMetricColumn` | 
+| Row Dims | Col Dims | Metrics | Expected Behavior | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | 
 | 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | TBD | TBD | TBD | TBD | 
 | 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | TBD | TBD | TBD | TBD | 
