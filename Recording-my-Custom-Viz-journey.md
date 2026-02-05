@@ -8,6 +8,26 @@ So I thought me and AI can write it. Many hours later, a lot of frustrations, I 
 
 You have to have a credit / debit card linked to the GCP console. Then you have to create a PUBLIC bucket. allUsers should have read rights (don't give them write rights!). I found it easier to just do bucket level access management, but you can probably do fine grain too.
 
+Give allUsers the permission: `Environment and Storage Object Viewer`
+
+Then you must open the terminal (in cloud console is easiest) and edit the CORS for the bucket:
+
+first save a small json file that looks like this:
+```
+[
+  {
+    "origin": ["https://lookerstudio.google.com", "https://datastudio.google.com"],
+    "method": ["GET", "OPTIONS", "HEAD"],
+    "responseHeader": ["Content-Type"],
+    "maxAgeSeconds": 3600
+  }
+]
+```
+
+Then run `gcloud auth login` (and copy and paste the code that the website gives you back in the terminal)
+
+Then run `gsutil cors set cors.json gs://<<yourbucketpath>>`
+
 ## Links
 
 https://codelabs.developers.google.com/codelabs/community-visualization/ This seems to be the first sort of definitive source. I'm following it now.
