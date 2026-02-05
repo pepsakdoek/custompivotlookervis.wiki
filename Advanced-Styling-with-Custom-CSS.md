@@ -27,7 +27,7 @@ The following CSS classes are available for you to target specific parts of the 
 | `.MH`         | All Metric headers.                    |
 | `.MH1` - `.MH10`  | A specific Metric header by index (e.g., `.MH1` for the first metric). |
 | `.RGH`        | The "Row Grand Total" header cell.     |
-| `.MRH`        | The "Measure" header (in 'Metric Row' layouts). |
+| `.MRH`        | The "Metric" header (in 'Metric Row' layouts). |
 | `.VH`         | The "Value" header (used when no column dimensions exist in some layouts). |
 | `.TLC`        | The empty top-left corner cell.        |
 
@@ -42,8 +42,8 @@ The following CSS classes are available for you to target specific parts of the 
 | `.RDC1` - `.RDC5` | A specific Row Dimension value cell by level. |
 | `.MC`         | All Metric value cells.                |
 | `.MC1` - `.MC10`  | A specific Metric value cell by index. |
-| `.MNC`        | "Measure Name" cells (in 'Metric Row' layouts). |
-| `.MNC1` - `.MNC10` | A specific "Measure Name" cell by metric index. |
+| `.MNC`        | "Metric Name" cells (in 'Metric Row' layouts). |
+| `.MNC1` - `.MNC10` | A specific "Metric Name" cell by metric index. |
 
 #### Subtotal and Grand Total Rows
 

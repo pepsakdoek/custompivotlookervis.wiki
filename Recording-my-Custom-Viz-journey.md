@@ -1,6 +1,6 @@
 # Background
 
-It started off with the default looker studio pivot not being able to support "Show measures as rows"
+It started off with the default looker studio pivot not being able to support "Show metrics as rows"
 
 So I thought me and AI can write it. Many hours later, a lot of frustrations, I finally got my manifest to load.
 
