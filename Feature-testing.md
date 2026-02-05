@@ -46,7 +46,7 @@ This section tests how the pivot table handles various numbers of dimensions and
 
 | Row Dims | Col Dims | Metrics | Expected Behavior | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | 
-| 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | Fail | Pass | Fail | Pass* | 
+| 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | Pass | Pass | Pass | Pass | 
 | 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | Pass | Pass | Pass*| Pass* | 
 | 0 | 1 | 1-10 | Renders a table with one level of column headers. | Fail | Pass | Fail | Pass* | 
 | 1 | 1 | 1-10 | Renders a standard pivot table with one row and one column dimension. | Pass | Pass | Pass* | Pass | 
