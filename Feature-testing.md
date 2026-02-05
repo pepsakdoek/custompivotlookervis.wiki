@@ -3,7 +3,7 @@
 This document outlines the test plan for the custom pivot table visualization. The goal is to ensure all features are working correctly across different configurations.
 
 ## Looker where the tests are completed
-https://lookerstudio.google.com/u/2/reporting/16b300a6-cb75-444b-9161-aac2864806ff/page/p_y91gjipl0d/edit
+https://lookerstudio.google.com/u/2/reporting/16b300a6-cb75-444b-9161-aac2864806ff/page/7AcFF
 
 ## Table of Contents
 1.  [Core Functionality Test Matrix](#1-core-functionality-test-matrix)
@@ -44,20 +44,20 @@ This matrix tests core features against the four main layout types. "TBD" (To Be
 
 This section tests how the pivot table handles various numbers of dimensions and metrics. These tests should be run for all layout types.
 
-| Row Dims | Col Dims | Metrics | Expected Behavior | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
-| --- | --- | --- | --- | --- | --- | --- | --- | 
-| 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | Pass | Pass | Pass | Pass | 
-| 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | Pass | Pass | Pass*| Pass* | 
-| 0 | 1 | 1-10 | Renders a table with one level of column headers. | Fail | Pass | Fail | Pass* | 
-| 1 | 1 | 1-10 | Renders a standard pivot table with one row and one column dimension. | Pass | Pass | Pass* | Pass | 
-| 2-5 | 0 | 1-10 | Renders nested row headers. Check for correct indentation. | Pass | Pass | Pass | Pass* | 
-| 0 | 2-5 | 1-10 | Renders nested column headers. Check for correct grouping. | Fail | Pass | Fail | Pass | 
-| 2-5 | 1 | 1-10 | Renders nested row headers and a single column dimension. | Pass | Pass | Pass* | Pass* | 
-| 1 | 2-5 | 1-10 | Renders a single row dimension and nested column headers. | Pass | Pass | Pass* | Pass* | 
-| 2-5 | 2-5 | 1-10 | Renders a complex table with multiple nesting levels on both axes. | Pass | Pass | Pass* | Pass* | 
-| 5 | 5 | 10 | **Stress Test**: Maximum complexity. Check rendering, performance, and correctness. | Pass | Pass* | Pass* | Pass* | 
+| Rule # | Row Dims | Col Dims | Metrics | Expected Behavior | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | Pass | Pass | Pass | Pass |
+| 2 | 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | Pass | Pass | Pass[^1] | Pass |
+| 3 | 0 | 1 | 1-10 | Renders a table with one level of column headers. | Pass | Pass | Pass[^1] | Pass |
+| 4 | 1 | 1 | 1-10 | Renders a standard pivot table with one row and one column dimension. | Pass | Pass | Pass[^1] | Pass |
+| 5 | 2-5 | 0 | 1-10 | Renders nested row headers. Check for correct indentation. | Pass | Pass | Pass[^1] | Pass |
+| 6 | 0 | 2-5 | 1-10 | Renders nested column headers. Check for correct grouping. | Pass | Pass | Pass[^1] | Pass |
+| 7 | 2-5 | 1 | 1-10 | Renders nested row headers and a single column dimension. | Pass | Pass | Pass[^1] | Pass |
+| 8 | 1 | 2-5 | 1-10 | Renders a single row dimension and nested column headers. | Pass | Pass | Pass[^1] | Pass |
+| 9 | 2-5 | 2-5 | 1-10 | Renders a complex table with multiple nesting levels on both axes. | Pass | Pass | Pass[^1] | Pass |
+| 10 | 5 | 5 | 10 | **Stress Test**: Maximum complexity. Check rendering, performance, and correctness. | Pass | Pass | Pass[^1] | Pass |
 
-Pass\*: Displays it with issues 
+[^1]: Metric Ordering in the body (header is fine)
 
 Test for: 1+ rows, 1+ cols, 0 metrics: Renders only dimension headers with no metric values. Should not error. Doesn't seem possible in looker to select dims without selecting a metric (it defaults to row count)
 
