@@ -6,20 +6,20 @@ This document outlines the test plan for the custom pivot table visualization. T
 https://lookerstudio.google.com/u/2/reporting/16b300a6-cb75-444b-9161-aac2864806ff/page/7AcFF
 
 ## Table of Contents
-1.  [Core Functionality Test Matrix](#1-core-functionality-test-matrix)
-2.  [Dimensionality & Metric Count Tests](#2-dimensionality--metric-count-tests)
-3.  [CSS Class Styling Tests](#3-css-class-styling-tests)
+1.  [Tests Summary](#1-tests-summary)
+2.  [Basic Display Tests](#2-basic-display-tests)
+3.  [Subtotal and Grand Total Testing](#3-subtotal-and-grand-total-testing)
 
 ---
 
-## 1. Core Functionality Test Matrix
+## 1. Tests Summary 
 
 This matrix tests core features against the four main layout types. "TBD" (To Be Done) should be replaced with "Pass" or "Fail" during testing.
 
 | Feature | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **Data Display** | | | | | |
-| Root Values | Pass | Pass | Pass | Pass | Are individual data points rendered correctly? |
+| Basic Display Tests | Pass | Pass | Pass | Pass | Are individual data points rendered correctly? |
 | Row Subtotals | TBD | TBD | TBD | TBD | Are subtotals for row dimensions calculated and displayed correctly? |
 | Column Subtotals | TBD | TBD | TBD | TBD | Are subtotals for column dimensions calculated and displayed correctly? |
 | Row Grand Totals | TBD | TBD | TBD | TBD | Is the grand total for rows calculated and displayed correctly? |
@@ -38,9 +38,7 @@ This matrix tests core features against the four main layout types. "TBD" (To Be
 | **Advanced** | | | | | |
 | Custom Aggregation | TBD | TBD | TBD | TBD | Test custom formulas (e.g., ratio of two metrics). |
 
----
-
-## 2. Dimensionality & Metric Count Tests
+## 2. Basic display tests
 
 This section tests how the pivot table handles various numbers of dimensions and metrics. These tests should be run for all layout types.
 
@@ -58,12 +56,59 @@ This section tests how the pivot table handles various numbers of dimensions and
 | 10 | 5 | 5 | 10 | **Stress Test**: Maximum complexity. Check rendering, performance, and correctness. | Pass | Pass | Pass | Pass |
 
 
-Test for: 1+ rows, 1+ cols, 0 metrics: Renders only dimension headers with no metric values. Should not error. Doesn't seem possible in looker to select dims without selecting a metric (it defaults to row count)
+Test for: 1+ rows, 1+ cols, 0 metrics: Could not test for 0 metrics.  Doesn't seem possible in looker to select dims without selecting a metric (it defaults to row count)
+
+## 3. Subtotal and Grand total testing
+
+This section explains the tests
+
+| Test ID | Row Dims | Col Dims | Metrics | Row Subtotals | Col Subtotals | Row Grand Total | Col Grand Total | Expected Behavior & Notes |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| **S1** | 1 | 1 | 1 | On | On | On | On | **Baseline:** All totals should be on and correct for a simple pivot. |
+| **S2** | 3 | 0 | 2 | On (L1, L2) | N/A | On | On | Test nested row subtotals. Subtotal for L1 should include its L2 children. |
+| **S3** | 0 | 3 | 2 | N/A | On (L1, L2) | On | On | Test nested column subtotals. |
+| **S4** | 2 | 2 | 1 | On (L1) | On (L1) | On | On | Test subtotals on both axes with nesting. |
+| **S5** | 1 | 1 | 1 | Off | Off | On | On | Grand totals should work independently of subtotals. |
+| **S6** | 2 | 0 | 1 | On (L1) | N/A | Off | On | Row subtotals should appear even if row grand total is off. |
+| **S7** | 0 | 2 | 1 | N/A | On (L1) | On | Off | Column subtotals should appear even if column grand total is off. |
+| **S8** | 1 | 1 | 5 | On | On | On | On | Totals should be correct for all 5 metrics. |
+| **S9** | 5 | 5 | 1 | On (L1-L4) | On (L1-L4) | On | On | **Stress Test:** Check correctness and performance with max nesting. |
+| **S10** | 1 | 0 | 1 | On | N/A | On | On | Subtotals should not appear if there's only one level of dimension. |
+| **S11** | 2 | 1 | 1 | On (L2) | On | On | On | Test subtotaling only on the inner-most row dimension. |
+| **S12** | 1 | 2 | 1 | On | On (L2) | On | On | Test subtotaling only on the inner-most column dimension. |
+| **S13** | 2 | 2 | 3 | On (L1) | On (L1) | On | On | Test with multiple metrics and custom aggregations (e.g., AVG, MIN, MAX) for subtotals. |
+| **S14** | 1 | 1 | 2 | On | On | On | On | Use a custom aggregation formula (e.g., `SUM(M1)/SUM(M2)`) and verify the total calculation. |
+
+**Note:**
+*   `L1`, `L2`, etc., refer to the dimension level at which subtotals are enabled.
+*   These tests should be repeated for all four `metricLayout` types.
+
+### Subtotal Test Results
+
+Use this table to track the pass/fail status of each subtotal test case against the four metric layouts.
+
+| Test ID | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
+|:---:|:---:|:---:|:---:|:---:|
+| **S1** | Fail[^1]| | | |
+| **S2** | Pass | | | |
+| **S3** | Fail[^2] | | | |
+| **S4** | Pass[^3] | | | |
+| **S5** | | | | |
+| **S6** | | | | |
+| **S7** | | | | |
+| **S8** | | | | |
+| **S9** | | | | |
+| **S10** | | | | |
+| **S11** | | | | |
+| **S12** | | | | |
+| **S13** | | | | |
+| **S14** | | | | |
+
+[^1]: Headers are correct, it reduces all the values to 0 (grand totals included), doesn't show any subtotals (this is correct because we have grand totals enabled), unticking subtotals for rowDim1 seems to fix **everything** in the data.
+[^2]: After the test gave some issues of a ghost rowdim (will need to be examined how that happened). It's mostly working, but once we have to add the GRAND TOTAL cell, because there is no 'Top left cell' the grand total label cell inserts itself into the row, so offsets all the values. Further more, because there is no row DIM, the row's subtotals aren't showing. Values looks right
+[^3]: Ideally subtotal metric headers should have their own CSS element (if they have it's not applied), same for the grand total metric headers
 
 ---
 
-## 3. CSS Class Styling Tests
-
-This section lists the CSS classes available for custom styling. Testers should attempt to apply a custom style to each class to verify it works as expected.
-
-TODO: build better test grid
+## 4. CSS Class Styling Tests
+*(This section is to be developed)*
