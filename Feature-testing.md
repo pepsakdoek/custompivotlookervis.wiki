@@ -89,10 +89,10 @@ Use this table to track the pass/fail status of each subtotal test case against 
 
 | Test ID | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 |:---:|:---:|:---:|:---:|:---:|
-| **S1** | Fail[^1]| | | |
+| **S1** | Fail<sup><a href="#note-1">1</a></sup>| | | |
 | **S2** | Pass | | | |
-| **S3** | Fail[^2] | | | |
-| **S4** | Pass[^3] | | | |
+| **S3** | Fail<sup><a href="#note-2">2</a></sup> | | | |
+| **S4** | Pass<sup><a href="#note-3">3</a></sup> | | | |
 | **S5** | | | | |
 | **S6** | | | | |
 | **S7** | | | | |
@@ -104,11 +104,17 @@ Use this table to track the pass/fail status of each subtotal test case against 
 | **S13** | | | | |
 | **S14** | | | | |
 
-[^1]: Headers are correct, it reduces all the values to 0 (grand totals included), doesn't show any subtotals (this is correct because we have grand totals enabled), unticking subtotals for rowDim1 seems to fix **everything** in the data.
-[^2]: After the test gave some issues of a ghost rowdim (will need to be examined how that happened). It's mostly working, but once we have to add the GRAND TOTAL cell, because there is no 'Top left cell' the grand total label cell inserts itself into the row, so offsets all the values. Further more, because there is no row DIM, the row's subtotals aren't showing. Values looks right
-[^3]: Ideally subtotal metric headers should have their own CSS element (if they have it's not applied), same for the grand total metric headers
+<a id="note-1"></a>
+**1**: Headers are correct, it reduces all the values to 0 (grand totals included), doesn't show any subtotals (this is correct because we have grand totals enabled), unticking subtotals for rowDim1 seems to fix **everything** in the data.
+
+<a id="note-2"></a>
+**2**: After the test gave some issues of a ghost rowdim (will need to be examined how that happened). It's mostly working, but once we have to add the GRAND TOTAL cell, because there is no 'Top left cell' the grand total label cell inserts itself into the row, so offsets all the values. Further more, because there is no row DIM, the row's subtotals aren't showing. Values looks right
+
+<a id="note-3"></a>
+**3**: Ideally subtotal metric headers should have their own CSS element (if they have it's not applied), same for the grand total metric headers
 
 ---
 
 ## 4. CSS Class Styling Tests
 *(This section is to be developed)*
+
