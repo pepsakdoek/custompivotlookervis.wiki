@@ -90,43 +90,43 @@ Use this table to track the pass/fail status of each subtotal test case against 
 
 | Test ID | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 |:---:|:---:|:---:|:---:|:---:|
-| **S1** | Fail<sup><a href="#note-1">1</a></sup>| | | |
+| **S1** | Pass | | | |
 | **S2** | Pass | | | |
-| **S3** | Fail<sup><a href="#note-2">2</a></sup> | | | |
-| **S4** | Pass<sup><a href="#note-3">3</a></sup> | | | |
+| **S3** | Pass | | | |
+| **S4** | Pass | | | |
 | **S5** | Pass | | | |
-| **S6** | Pass<sup><a href="#note-4">4</a></sup> | | | |
-| **S7** | Fail<sup><a href="#note-5">5</a></sup> | | | |
-| **S8** | Fail<sup><a href="#note-6">6</a></sup> | | | |
-| **S9** | Pass<sup><a href="#note-7">7</a></sup>  | | | |
-| **S10** | Fail<sup><a href="#note-1">1</a></sup> | | | |
-| **S11** | Fail<sup><a href="#note-8">8</a></sup> | | | |
-| **S12** | Fail<sup><a href="#note-1">1</a></sup> | | | |
+| **S6** | Pass | | | |
+| **S7** | Pass | | | |
+| **S8** | Pass | | | |
+| **S9** | Pass | | | |
+| **S10** | Pass | | | |
+| **S11** | Pass | | | |
+| **S12** | Pass | | | |
 
 
 <a id="note-1"></a>
-**1**: Headers are correct, it reduces all the values to 0 (grand totals included), doesn't show any subtotals (this is correct because we have grand totals enabled), unticking subtotals for rowDim1 seems to fix **everything** in the data.
+~~**1**: Headers are correct, it reduces all the values to 0 (grand totals included), doesn't show any subtotals (this is correct because we have grand totals enabled), unticking subtotals for rowDim1 seems to fix **everything** in the data.~~ Fixed, but keep the note for reference
 
 <a id="note-2"></a>
-**2**: After the test gave some issues of a ghost rowdim (will need to be examined how that happened). It's mostly working, but once we have to add the GRAND TOTAL cell, because there is no 'Top left cell' the grand total label cell inserts itself into the row, so offsets all the values. Further more, because there is no row DIM, the row's subtotals aren't showing. Values looks right
+~~**2**: After the test gave some issues of a ghost rowdim (will need to be examined how that happened). It's mostly working, but once we have to add the GRAND TOTAL cell, because there is no 'Top left cell' the grand total label cell inserts itself into the row, so offsets all the values. Further more, because there is no row DIM, the row's subtotals aren't showing. Values looks right~~
 
 <a id="note-3"></a>
-**3**: Ideally subtotal metric headers should have their own CSS element (if they have it's not applied), same for the grand total metric headers
+~~**3**: Ideally subtotal metric headers should have their own CSS element (if they have it's not applied), same for the grand total metric headers~~
 
 <a id="note-4"></a>
-**4**: Works, but when level 2 subtotals is on all the data goes to 0. I guess similar to S1.
+~~**4**: Works, but when level 2 subtotals is on all the data goes to 0. I guess similar to S1.~~
 
 <a id="note-5"></a>
-**5**: Displays header, but subtotals per column is -. Grand Totals are blank
+~~**5**: Displays header, but subtotals per column is -. Grand Totals are blank~~
 
 <a id="note-6"></a>
-**6**: Displays header, but everything is blank. Switching off subtotal rowDim1 fixes everything. Similar to S1.
+~~**6**: Displays header, but everything is blank. Switching off subtotal rowDim1 fixes everything. Similar to S1.~~
 
 <a id="note-7"></a>
-**7**: Some CSS issues with the 'floating headers' (known issue)
+~~**7**: Some CSS issues with the 'floating headers' (known issue)~~
 
 <a id="note-8"></a>
-**8**: Very similar behaviour as S1, but now on rowdim2. Not quite sure what this test is supposed to test, but it's failing.
+~~**8**: Very similar behaviour as S1, but now on rowdim2. Not quite sure what this test is supposed to test, but it's failing.~~
 
 
 
