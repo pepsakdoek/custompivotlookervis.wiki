@@ -90,10 +90,10 @@ Use this table to track the pass/fail status of each subtotal test case against 
 
 | Test ID | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 |:---:|:---:|:---:|:---:|:---:|
-| **S1** | Pass | | | |
-| **S2** | Pass | | | |
-| **S3** | Pass | | | |
-| **S4** | Pass | | | |
+| **S1** | Pass | Pass | | |
+| **S2** | Pass | Pass | | |
+| **S3** | Pass | Fail | | |
+| **S4** | Pass | Pass | | |
 | **S5** | Pass | | | |
 | **S6** | Pass | | | |
 | **S7** | Pass | | | |
