@@ -92,7 +92,7 @@ Use this table to track the pass/fail status of each subtotal test case against 
 |:---:|:---:|:---:|:---:|:---:|
 | **S1** | Pass | Pass | | |
 | **S2** | Pass | Pass | | |
-| **S3** | Pass | Fail | | |
+| **S3** | Pass | Pass | | |
 | **S4** | Pass | Pass | | |
 | **S5** | Pass | | | |
 | **S6** | Pass | | | |
