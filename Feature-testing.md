@@ -78,8 +78,7 @@ This section explains the tests
 | **S10** | 1 | 0 | 1 | On | N/A | On | On | Subtotals should not appear if there's only one level of dimension. |
 | **S11** | 2 | 1 | 1 | On (L2) | On | On | On | Test subtotaling only on the inner-most row dimension. |
 | **S12** | 1 | 2 | 1 | On | On (L2) | On | On | Test subtotaling only on the inner-most column dimension. |
-| **S13** | 2 | 2 | 3 | On (L1) | On (L1) | On | On | Test with multiple metrics and custom aggregations (e.g., AVG, MIN, MAX) for subtotals. |
-| **S14** | 1 | 1 | 2 | On | On | On | On | Use a custom aggregation formula (e.g., `SUM(M1)/SUM(M2)`) and verify the total calculation. |
+
 
 **Note:**
 *   `L1`, `L2`, etc., refer to the dimension level at which subtotals are enabled.
@@ -97,14 +96,13 @@ Use this table to track the pass/fail status of each subtotal test case against 
 | **S4** | Pass<sup><a href="#note-3">3</a></sup> | | | |
 | **S5** | Pass | | | |
 | **S6** | Pass<sup><a href="#note-4">4</a></sup> | | | |
-| **S7** | Fail<sup><a href="#note-5">5</a></sup>| | | |
-| **S8** | Fail<sup><a href="#note-6">6</a></sup>  | | | |
-| **S9** | | | | |
-| **S10** | | | | |
-| **S11** | | | | |
-| **S12** | | | | |
-| **S13** | | | | |
-| **S14** | | | | |
+| **S7** | Fail<sup><a href="#note-5">5</a></sup> | | | |
+| **S8** | Fail<sup><a href="#note-6">6</a></sup> | | | |
+| **S9** | Pass<sup><a href="#note-7">7</a></sup>  | | | |
+| **S10** | Fail<sup><a href="#note-1">1</a></sup> | | | |
+| **S11** | Fail<sup><a href="#note-8">8</a></sup> | | | |
+| **S12** | Fail<sup><a href="#note-1">1</a></sup> | | | |
+
 
 <a id="note-1"></a>
 **1**: Headers are correct, it reduces all the values to 0 (grand totals included), doesn't show any subtotals (this is correct because we have grand totals enabled), unticking subtotals for rowDim1 seems to fix **everything** in the data.
@@ -123,6 +121,13 @@ Use this table to track the pass/fail status of each subtotal test case against 
 
 <a id="note-6"></a>
 **6**: Displays header, but everything is blank. Switching off subtotal rowDim1 fixes everything. Similar to S1.
+
+<a id="note-7"></a>
+**7**: Some CSS issues with the 'floating headers' (known issue)
+
+<a id="note-8"></a>
+**8**: Very similar behaviour as S1, but now on rowdim2. Not quite sure what this test is supposed to test, but it's failing.
+
 
 
 
