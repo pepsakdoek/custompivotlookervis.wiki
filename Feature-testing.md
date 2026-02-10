@@ -45,17 +45,16 @@ This section tests how the pivot table handles various numbers of dimensions and
 | Rule # | Row Dims | Col Dims | Metrics | Expected Behavior | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 0 | 0 | 1-10 | Renders a single cell/row/column with the grand total for each metric. | Pass | Pass | Pass | Pass |
-| 2 | 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | Pass | Pass | Pass* | Pass |
-| 3 | 0 | 1 | 1-10 | Renders a table with one level of column headers. | Pass | Pass | Pass* | Pass |
-| 4 | 1 | 1 | 1-10 | Renders a standard pivot table with one row and one column dimension. | Pass | Pass | Pass* | Pass |
-| 5 | 2-5 | 0 | 1-10 | Renders nested row headers. Check for correct indentation. | Pass | Pass | Pass* | Pass |
-| 6 | 0 | 2-5 | 1-10 | Renders nested column headers. Check for correct grouping. | Pass | Pass | Pass* | Pass |
-| 7 | 2-5 | 1 | 1-10 | Renders nested row headers and a single column dimension. | Pass | Pass | Pass* | Pass |
-| 8 | 1 | 2-5 | 1-10 | Renders a single row dimension and nested column headers. | Pass | Pass | Pass* | Pass |
-| 9 | 2-5 | 2-5 | 1-10 | Renders a complex table with multiple nesting levels on both axes. | Pass | Pass | Pass* | Pass |
-| 10 | 5 | 5 | 10 | **Stress Test**: Maximum complexity. Check rendering, performance, and correctness. | Pass | Pass | Pass* | Pass |
+| 2 | 1 | 0 | 1-10 | Renders a simple table with one level of row headers. | Pass | Pass | Pass | Pass |
+| 3 | 0 | 1 | 1-10 | Renders a table with one level of column headers. | Pass | Pass | Pass | Pass |
+| 4 | 1 | 1 | 1-10 | Renders a standard pivot table with one row and one column dimension. | Pass | Pass | Pass | Pass |
+| 5 | 2-5 | 0 | 1-10 | Renders nested row headers. Check for correct indentation. | Pass | Pass | Pass | Pass |
+| 6 | 0 | 2-5 | 1-10 | Renders nested column headers. Check for correct grouping. | Pass | Pass | Pass | Pass |
+| 7 | 2-5 | 1 | 1-10 | Renders nested row headers and a single column dimension. | Pass | Pass | Pass | Pass |
+| 8 | 1 | 2-5 | 1-10 | Renders a single row dimension and nested column headers. | Pass | Pass | Pass | Pass |
+| 9 | 2-5 | 2-5 | 1-10 | Renders a complex table with multiple nesting levels on both axes. | Pass | Pass | Pass | Pass |
+| 10 | 5 | 5 | 10 | **Stress Test**: Maximum complexity. Check rendering, performance, and correctness. | Pass | Pass | Pass | Pass |
 
-*: The bug of the metric sequences are back. 
 
 
 Test for: 1+ rows, 1+ cols, 0 metrics: Could not test for 0 metrics.  Doesn't seem possible in looker to select dims without selecting a metric (it defaults to row count)
@@ -90,9 +89,9 @@ Use this table to track the pass/fail status of each subtotal test case against 
 
 | Test ID | Metric as Columns | Metrics as Rows | Metrics placed 1st as Columns | Metrics placed 1st as Rows |
 |:---:|:---:|:---:|:---:|:---:|
-| **S1** | Pass | Pass | Fail | Fail |
-| **S2** | Pass | Pass | Fail | Fail |
-| **S3** | Pass | Pass | Fail | Fail |
+| **S1** | Pass | Pass | Pass | Fail |
+| **S2** | Pass | Pass | Pass | Fail |
+| **S3** | Pass | Pass | Pass | Fail |
 | **S4** | Pass | Pass | Fail | Fail |
 | **S5** | Pass | | | |
 | **S6** | Pass | | | |
